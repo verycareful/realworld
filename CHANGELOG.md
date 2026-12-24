@@ -8,6 +8,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 Nothing yet.
 
+## [2.1.3.1] - 2026-12-24 17:27 IST
+
+Restricted to Minecraft 26.2 until later versions have been tested in game.
+
+### Changed
+
+- `minecraft` dependency narrowed from `>=26.2` to `~26.2`, so Fabric Loader refuses to start the mod on 26.3 and later. The noise overrides still carry the 26.3 keys added in `2.1.3.0`.
+
+### Results
+
+No automated test suite. Checked on Linux with Fabric Loader 0.19.3: the mod initialises on Minecraft 26.2, and the loader refuses to start it on 26.3.
+
 ## [2.1.3.0] - 2026-09-20 11:55 IST
 
 Loads on Minecraft 26.3. The jar still runs on 26.2; nothing else changes.

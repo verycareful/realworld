@@ -48,7 +48,7 @@ local/
 CLAUDE.md
 
 # Working memory for uncommitted changes (see dev-workflow)
-changes_version.md
+CV.md
 
 # Jars, except the Gradle wrapper which MUST be committed or ./gradlew breaks.
 *.jar

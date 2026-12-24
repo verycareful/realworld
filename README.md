@@ -9,7 +9,7 @@
 <!-- Build -->
 [![Gradle](https://img.shields.io/badge/Gradle-9.5.1-02303A?style=flat-square&logo=gradle&logoColor=white)](https://gradle.org/)
 <!-- Project -->
-[![Version](https://img.shields.io/badge/version-2.1.3.0-blue?style=flat-square)](gradle.properties)
+[![Version](https://img.shields.io/badge/version-2.1.3.1-blue?style=flat-square)](gradle.properties)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square)](LICENSE.txt)
 [![Status: Active](https://img.shields.io/badge/Status-Active-brightgreen?style=flat-square)](.)
 
@@ -50,7 +50,7 @@ At 16x, vanilla's `/locate biome` is useless: it searches a fixed 6400 blocks, w
 }
 ```
 
-**The multiplier is currently read and logged but does not affect generation.** The noise overrides are fixed at 16x. Making the setting live is tracked in the issue tracker.
+**The multiplier has no effect.** It is read and logged, but the noise overrides are fixed at 16x.
 
 ## Minecraft versions
 
@@ -58,7 +58,7 @@ Two lines are maintained as branches. The first component of the version number 
 
 | Branch | Minecraft | Version | Command |
 |---|---|---|---|
-| `main` | 26.2 and later | `2.x.y.z` | yes |
+| `main` | 26.2 | `2.x.y.z` | yes |
 | `1.21` | 1.21 up to 26.1 | `1.x.y.z` | no |
 
 The `1.21` line contains no Minecraft code at all, only the datapack and config, which is what lets it declare such a wide range. The command needs Minecraft's command API and pins the `main` line to 26.2.
