@@ -8,7 +8,7 @@
 <!-- Build -->
 [![Gradle](https://img.shields.io/badge/Gradle-9.5.1-02303A?style=flat-square&logo=gradle&logoColor=white)](https://gradle.org/)
 <!-- Project -->
-[![Version](https://img.shields.io/badge/version-1.1.2.0-blue?style=flat-square)](gradle.properties)
+[![Version](https://img.shields.io/badge/version-1.1.3.1-blue?style=flat-square)](gradle.properties)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square)](LICENSE.txt)
 [![Status: Active](https://img.shields.io/badge/Status-Active-brightgreen?style=flat-square)](.)
 
@@ -18,26 +18,11 @@ Nothing else changes. Vanilla's generator, structures and biome set are untouche
 
 ## Usage
 
-1. Install [Fabric Loader](https://fabricmc.net/use/). Fabric API is not required on this line.
+1. Install [Fabric Loader](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api). Fabric API is what loads the noise overrides, so the mod does nothing without it.
 2. Drop the Realworld jar into `mods/`.
 3. Create a new world and pick **Large Biomes** as the world type.
 
 Existing worlds keep the noise settings they were created with. Adding or removing the mod on an existing Large Biomes world will produce a seam at the edge of the generated area.
-
-## Finding biomes
-
-At 16x, vanilla's `/locate biome` is useless: it searches a fixed 6400 blocks, which covers roughly what 400 blocks covers in an unscaled world. The mod adds a command that reaches much further:
-
-```
-/realworld locate <biome> [radius] [step]
-```
-
-| Argument | Default | Limit |
-|---|---|---|
-| `radius` | 64000 | 10,000,000 |
-| `step` | 64 | 4096 |
-
-`step` is the sampling interval in blocks. Vanilla uses 32. A coarser step covers more ground for the same time, at the risk of skipping very small biomes. The command requires the same permission level as `/locate`.
 
 ## Configuration
 
@@ -49,7 +34,7 @@ At 16x, vanilla's `/locate biome` is useless: it searches a fixed 6400 blocks, w
 }
 ```
 
-**The multiplier is currently read and logged but does not affect generation.** The noise overrides are fixed at 16x. Making the setting live is tracked in the issue tracker.
+**The multiplier has no effect.** It is read and logged, but the noise overrides are fixed at 16x.
 
 ## Minecraft versions
 
@@ -57,7 +42,7 @@ Two lines are maintained as branches. The first component of the version number 
 
 | Branch | Minecraft | Version | Command |
 |---|---|---|---|
-| `main` | 26.2 and later | `2.x.y.z` | yes |
+| `main` | 26.2 | `2.x.y.z` | yes |
 | `1.21` | 1.21 through 26.1 | `1.x.y.z` | no |
 
 The `1.21` line contains no Minecraft code at all, only the datapack and config, which is what lets it declare such a wide range. The command needs Minecraft's command API and pins the `main` line to 26.2.

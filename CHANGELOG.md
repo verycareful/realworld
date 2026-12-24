@@ -4,6 +4,19 @@ All notable changes to Realworld are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are four-part, `<line>.<major>.<minor>.<patch>`, where the first component names the Minecraft line: `1` for 1.21, `2` for 26.2. The two lines move in lockstep on the remaining components, so a change to shared content (datapack, config, docs) appears in both. Fabric Loader's semver parser accepts any number of components, so dependency ranges work on these as normal.
 
+## [1.1.3.1] - 2026-12-24 17:27 IST
+
+Requires Fabric API. Without it, earlier 1.x builds start normally but have no effect on biomes.
+
+### Fixed
+
+- Fabric API is now a declared dependency. It is what loads the noise overrides in a mod's `data/` folder; Fabric Loader alone does not. `1.1.2.0` and `1.1.3.0` said it was not needed, so without it they silently left Large Biomes at vanilla's 4x. If you use either version, install Fabric API or update.
+- README: Fabric API listed as required, and the `/realworld locate` section removed, since this line does not have the command.
+
+### Results
+
+No automated test suite. Checked on Linux with Minecraft 26.1 and Fabric Loader 0.19.3: without Fabric API the loader refuses to start and names it as missing; with Fabric API 0.155.5+26.1.2 the mod initialises.
+
 ## [1.1.3.0] - 2026-09-17 13:02 IST
 
 ### Changed
